@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="REGEN-ICL: Revising Generated Demonstrations for Embodied In-Context Learning.">
+  <title>REGEN-ICL | Generated demonstrations for embodied ICL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav shell">
+    <a class="brand" href="#top"><span class="dot"></span>REGEN-ICL</a>
+    <nav><a href="#idea">Idea</a><a href="#method">Method</a><a href="#evidence">Evidence</a><a href="#videos">Videos</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Embodied In-Context Learning</p>
+        <h1>Generate a demonstration.<br><em>Recover in the real world.</em></h1>
+        <p class="lede">REGEN-ICL gives a frozen in-context robot policy a test-time generated demonstration, then revises only the prompt portion that needs recovery.</p>
+        <div class="actions"><a class="button primary" href="#videos">Watch the system</a><a class="button ghost" href="#method">See the method <span>↓</span></a></div>
+        <div class="stats"><div><strong>79.04%</strong><span>simulation SR</span></div><div><strong>69.2%</strong><span>human-demo gap closed</span></div><div><strong>−43.7%</strong><span>tokens vs. VLM monitoring</span></div></div>
+      </div>
+      <div class="hero-media"><video autoplay muted loop playsinline poster="assets/real-cover.png"><source src="media/task-rollout.mp4" type="video/mp4"></video><div class="media-label"><span class="pulse"></span> Real-world rollout</div></div>
+    </section>
+
+    <section id="idea" class="section shell split">
+      <div><p class="eyebrow">The problem</p><h2>A useful prompt may not exist at test time.</h2></div>
+      <div class="prose"><p>In-context policies can adapt from demonstrations, but open-world deployment does not guarantee a matching human example. Direct VLM control handles unfamiliar scenes, yet step-wise inference is expensive and blocks execution.</p><p>REGEN-ICL sits between these regimes: a VLM planner generates candidate behavior, a frozen policy evaluates prompt usefulness in closed-loop simulation, and only the selected prompt is deployed.</p></div>
+    </section>
+
+    <section id="method" class="section shell">
+      <div class="section-head"><div><p class="eyebrow">One pipeline, three roles</p><h2>From scene observation to local recovery</h2></div><p class="section-note">The planner proposes. The policy judges. The robot executes.</p></div>
+      <div class="method-card"><img src="assets/method-overview.png" alt="Overview of semantic keypoint prompting, forecasting, recovery and pseudo-task training"></div>
+      <div class="steps"><article><span>01</span><h3>Generate</h3><p>VLM-predicted semantic keypoints and planned waypoints become an IP-compatible generated prompt.</p></article><article><span>02</span><h3>Forecast</h3><p>RDF estimates whether the current prompt can still reach task success from the observed execution history.</p></article><article><span>03</span><h3>Recover</h3><p>PRB selects the recovery option that best trades off task success and recovery cost.</p></article></div>
+    </section>
+
+    <section id="evidence" class="section evidence-band"><div class="shell"><p class="eyebrow">What the experiments show</p><h2>Zero-shot transfer with localized recovery.</h2><div class="evidence-grid"><div><strong>24</strong><span>unseen RLBench tasks</span></div><div><strong>79.04%</strong><span>simulation success rate</span></div><div><strong>79%</strong><span>real-world success rate</span></div><div><strong>82.7%</strong><span>lower recovery LM cost vs. full replan</span></div></div></div></section>
+
+    <section id="videos" class="section shell">
+      <div class="section-head"><div><p class="eyebrow">Video evidence</p><h2>See the policy recover, not replay a trajectory.</h2></div><p class="section-note">The clips below are prepared from the project and <code>r2s2p</code> media folders.</p></div>
+      <div class="video-grid"><article class="video-card"><video controls preload="metadata" poster="assets/real-cover.png"><source src="media/real-world-montage.mp4" type="video/mp4"></video><div><h3>Real-world montage</h3><p>Representative physical-robot rollouts across unseen interaction tasks.</p></div></article><article class="video-card"><video controls preload="metadata" poster="assets/simulation-cover.png"><source src="media/task-rollout.mp4" type="video/mp4"></video><div><h3>Task rollout</h3><p>Generated behavior, execution feedback and prompt-space recovery.</p></div></article></div>
+    </section>
+
+    <section class="section shell cta"><div><p class="eyebrow">Paper</p><h2>Generated demonstrations for embodied ICL.</h2><p>REGEN-ICL is designed for test-time adaptation without policy updates or extra human demonstrations.</p></div><a class="button primary" href="assets/Pride-ICL.pdf">Read the paper ↗</a></section>
+  </main>
+
+  <footer class="footer shell"><span>REGEN-ICL</span><span>Revising Generated Demonstrations for Embodied In-Context Learning</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
